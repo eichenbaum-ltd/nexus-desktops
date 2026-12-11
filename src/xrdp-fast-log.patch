@@ -1,0 +1,16 @@
+diff --git a/common/log.c b/common/log.c
+index fe8bbcb5..8ec26f1c 100644
+--- a/common/log.c
++++ b/common/log.c
+@@ -64,7 +64,10 @@ internal_log_file_open(const char *fname)
+     {
+         if (g_strcmp(fname, "<stdout>") != 0)
+         {
+-            ret = open(fname, O_WRONLY | O_CREAT | O_APPEND | O_SYNC,
++            /* Nexus Terminal (xrdp-fast-log.patch): without O_SYNC. With
++             * it, each line waited for the disk: 60-90 ms in WSL's virtual
++             * disk, and a resize, which logs about 25, took 2 s of it. */
++            ret = open(fname, O_WRONLY | O_CREAT | O_APPEND,
+                        S_IRUSR | S_IWUSR);
+         }
+         else

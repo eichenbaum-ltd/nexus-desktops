@@ -1,0 +1,21 @@
+# The wallpapers each distribution offers in its settings (Settings >
+# Background, from their gnome-background-properties lists): packages fetched
+# like its own wallpaper (see looks.list), the first time its desktop starts,
+# and only kept if they match the SHA-256 here. Never shipped: they carry the
+# distributions' trademarks.
+#
+# The release is VERSION_ID in /etc/os-release, its major release (9 for
+# 9.7), or * for any. A hash of "-" is for a package looks.list takes the
+# look's wallpaper from, whose hash is pinned there.
+#
+# look       release  package (.deb or .rpm)                                                                                   sha256
+ubuntu       *        https://archive.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers_26.04.2_all.deb           d7f7acea3bb3dcd547a4be8aa5515b63c9e2a66e110d7a52ea98323f9c14b68e
+ubuntu       26.04    https://archive.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers-resolute_26.04.2_all.deb  f0af7ff4a3fd5bc3b63885bfa14ed9c3ba320dc9a4fa948f9c506b715a59df88
+almalinux    10       https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os/Packages/almalinux-backgrounds-100.4-1.el10_2.noarch.rpm  -
+almalinux    9        https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os/Packages/almalinux-backgrounds-90.7-1.el9.noarch.rpm  -
+almalinux    8        https://repo.almalinux.org/almalinux/8/AppStream/x86_64/os/Packages/almalinux-backgrounds-84.5-1.el8.noarch.rpm  -
+rocky        10       https://dl.rockylinux.org/pub/rocky/10/AppStream/x86_64/os/Packages/r/rocky-backgrounds-100.5-3.el10.noarch.rpm  -
+rocky        9        https://dl.rockylinux.org/pub/rocky/9/AppStream/x86_64/os/Packages/r/rocky-backgrounds-90.17-1.el9.noarch.rpm  -
+ol           9        https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/oracle-backgrounds-90.4-1.0.1.el9.noarch.rpm  -
+ol           8        https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/x86_64/getPackage/oracle-backgrounds-84.5-1.0.2.el8.noarch.rpm  -
+sles         *        https://updates.suse.com/SUSE/Products/SLE-BCI/16.0/x86_64/product/noarch/wallpaper-branding-SLE-16-160000.2.2.noarch.rpm  -

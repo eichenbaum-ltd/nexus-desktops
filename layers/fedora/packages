@@ -1,0 +1,4 @@
+# Fedora Workstation's apps that the GNOME layer doesn't have (it carries
+# Ubuntu's), and that work in WSL: Calendar, Clocks, Weather and Maps. Not
+# Software, which here would manage the desktop's runtime, not Fedora.
+gnome-calendar gnome-clocks gnome-weather gnome-maps

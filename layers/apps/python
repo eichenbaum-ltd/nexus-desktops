@@ -1,0 +1,4 @@
+# Showtime (Videos) is Python, and Rhythmbox's and Text Editor's plugins
+# (libpeas) load it: this layer ships it (package_layer in build-runtime.sh).
+# The layers above find it installed here, and don't ship it again, so
+# Cinnamon's launcher, settings and screensaver use this one too.

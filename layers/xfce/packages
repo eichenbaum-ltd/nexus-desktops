@@ -1,0 +1,8 @@
+# Xfce, Kali's desktop (and Xubuntu's): no Remote Desktop server of its own,
+# so xrdp shows it (the xrdp layer, below it).
+xfce4-session xfwm4 xfce4-panel xfdesktop4 xfce4-settings xfconf libxfce4ui-utils
+xfce4-appfinder xfce4-notifyd xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin xfce4-xkb-plugin
+thunar thunar-volman tumbler xfce4-terminal mousepad ristretto xfce4-screenshooter xfce4-taskmanager
+# Kali's look (see setup.sh, which fetches its theme and icons): its panel's
+# CPU graph, and its fonts.
+xfce4-cpugraph-plugin fonts-cantarell fonts-firacode

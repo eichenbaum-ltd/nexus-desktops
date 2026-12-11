@@ -1,0 +1,41 @@
+# Each distribution's look on the bundled desktop: light or dark, the
+# background colour behind (or instead of) the wallpaper, and the wallpaper.
+#
+# Wallpapers are fetched from their distributions' own sources the first time
+# the desktop starts, and never shipped: they carry the distributions'
+# trademarks. Give a URL with "-" for its hash and build-runtime.sh pins it
+# (the build has to reach it); a URL with no hash is never fetched. Prefer
+# URLs that can't change under their hash: fixed to a commit, or a package in
+# a release's own pocket. For a package, add "#" and the file in it, and
+# "|" and a second for dark mode: the hash is the package's. Ubuntu's are the
+# ones ubuntu-settings sets, the same since 22.10.
+#
+# "<id>-<VERSION_ID>" (from /etc/os-release) comes before "<id>", so that
+# each release can have its own.
+#
+# id         scheme  colour   wallpaper                                                                                                 sha256
+ubuntu       light   #2c001e  https://archive.ubuntu.com/ubuntu/pool/main/u/ubuntu-wallpapers/ubuntu-wallpapers_26.04.2_all.deb#usr/share/backgrounds/warty-final-ubuntu.png|usr/share/backgrounds/ubuntu-wallpaper-d.png  d7f7acea3bb3dcd547a4be8aa5515b63c9e2a66e110d7a52ea98323f9c14b68e
+debian       light   #1d2b3a  -                                                                                                         -
+fedora-45    light   #294172  https://kojipkgs.fedoraproject.org/packages/f45-backgrounds/45.0.3/1.fc45/noarch/f45-backgrounds-base-45.0.3-1.fc45.noarch.rpm#usr/share/backgrounds/f45/default/f45-01-day.jxl|usr/share/backgrounds/f45/default/f45-01-night.jxl  2dd5cc5777c3171d7cbc30e54936c50275ba48de3ea8e1e807dc9b872ef348c3
+fedora-44    light   #294172  https://kojipkgs.fedoraproject.org/packages/f44-backgrounds/44.0.0/1.fc44/noarch/f44-backgrounds-base-44.0.0-1.fc44.noarch.rpm#usr/share/backgrounds/f44/default/f44-01-day.jxl|usr/share/backgrounds/f44/default/f44-01-night.jxl  266a13862593949d853ae9fd535d7253df7bb1aba6b35ba50d3687eccb6bcaa9
+fedora       light   #294172  https://raw.githubusercontent.com/fedoradesign/backgrounds/3bbc19200551913a8c91a297ce96b5e6a4686616/default/f43-01-day.jxl  f6590a2864161e50c2b999216016077ea9bcc1b1d324b5480062fd1cef2ff062
+almalinux-10 light   #5d286f  https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os/Packages/almalinux-backgrounds-100.4-1.el10_2.noarch.rpm#usr/share/backgrounds/almalinux-day.jpg|usr/share/backgrounds/almalinux-night.jpg  174c6eaf05b436c3802f38f47bd2d96842e30ba275b42b05ee2c96f43ba5b4f9
+almalinux-9  light   #0f4266  https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os/Packages/almalinux-backgrounds-90.7-1.el9.noarch.rpm#usr/share/backgrounds/Alma-mountains-white-2560x1440.jpg  2afa58396440c7ec9b86a1ba27749c80d260806f5df80e7d88ad00498e40e055
+almalinux-8  light   #0f4266  https://repo.almalinux.org/almalinux/8/AppStream/x86_64/os/Packages/almalinux-backgrounds-84.5-1.el8.noarch.rpm#usr/share/backgrounds/Alma-dark-2560x1440.jpg  565f20c1ced1db5fe19ee98c297bad1cca5be8acf733d2b40705283507038266
+almalinux    light   #0f4266  -                                                                                                         -
+rocky-10     light   #10b981  https://dl.rockylinux.org/pub/rocky/10/AppStream/x86_64/os/Packages/r/rocky-backgrounds-100.5-3.el10.noarch.rpm#usr/share/backgrounds/rocky-default-10-gemstone-skies-time.xml  52fe81142089d777762175ccb6c31e24a1dfc077bb2798e93efaa633e3116717
+rocky-9      light   #10b981  https://dl.rockylinux.org/pub/rocky/9/AppStream/x86_64/os/Packages/r/rocky-backgrounds-90.17-1.el9.noarch.rpm#usr/share/backgrounds/rocky-default-9-abstract-1-time.xml  1cb1e5c5c5e26a9c66135f7d01656f26bd89c7fbe0a360f5826c076b594fe8e8
+rocky        light   #10b981  -                                                                                                         -
+ol-9         light   #312d2a  https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/oracle-backgrounds-90.4-1.0.1.el9.noarch.rpm#usr/share/backgrounds/oraclelinux-default.xml  b6b977fcdc04ea0dd9abace17e8feb89d9b6bc33e02b8f927161470626e9f225
+ol-8         light   #312d2a  https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/x86_64/getPackage/oracle-backgrounds-84.5-1.0.2.el8.noarch.rpm#usr/share/backgrounds/default.xml  ece2b8c8f6e11af1a65d73f86169366214d31084cc7d7889cffaeac7a7f1e8ec
+ol           light   #312d2a  -                                                                                                         -
+opensuse     light   #173f4f  https://raw.githubusercontent.com/openSUSE/branding/0c3bfd4403e907cd19bbe8875dbf653e2b2e9157/raw-theme-drop/default.svg  e155af9085468e9fea1568ddd80e103bc0bcd123ff844478bfb8f9e2135b514a
+# SUSE Linux Enterprise: 15's and 16's are the same (SLE 15 SP3's), from
+# SUSE's free container repository (SLE BCI), like its splash.
+sles         light   #0c322c  https://updates.suse.com/SUSE/Products/SLE-BCI/16.0/x86_64/product/noarch/wallpaper-branding-SLE-16-160000.2.2.noarch.rpm#usr/share/wallpapers/SLEdefault/contents/images/3840x2160.png  -
+manjaro      dark    #1b2224  -                                                                                                         -
+kali         dark    #0b1622  -                                                                                                         -
+arch         dark    #10171d  -                                                                                                         -
+alpine       light   #0d597f  -                                                                                                         -
+pengwin      dark    #1d1d1d  -                                                                                                         -
+azurelinux   light   #0f2a44  -                                                                                                         -

@@ -1,0 +1,92 @@
+diff --git a/xrdp/xrdp_mm.c b/xrdp/xrdp_mm.c
+index 2a6a300..62608ad 100644
+--- a/xrdp/xrdp_mm.c
++++ b/xrdp/xrdp_mm.c
+@@ -1587,6 +1587,30 @@ egfx_initialize(struct xrdp_mm *self)
+ static const int MAXIMUM_MONITOR_SIZE
+     = sizeof(struct monitor_info) * CLIENT_MONITOR_DATA_MAXIMUM_MONITORS;
+ 
++/******************************************************************************/
++/* Nexus Terminal (xrdp-fast-resize.patch): with the graphics pipeline up,
++ * a resize keeps it: the surfaces are deleted, the client is sent a Reset
++ * Graphics PDU with the new size, and they're made again, the way Windows'
++ * own Remote Desktop server resizes. Upstream closes the pipeline and runs
++ * the deactivation-reactivation sequence instead, which Windows' client
++ * takes about 4 s over, for every resize. */
++static void
++fast_resize_delete_surfaces(struct xrdp_mm *mm)
++{
++    int index;
++    int count = mm->wm->client_info->display_sizes.monitorCount;
++
++    if (count < 1)
++    {
++        xrdp_egfx_send_delete_surface(mm->egfx, mm->egfx->surface_id);
++        return;
++    }
++    for (index = 0; index < count; index++)
++    {
++        xrdp_egfx_send_delete_surface(mm->egfx, index);
++    }
++}
++
+ /******************************************************************************/
+ static void
+ sync_dynamic_monitor_data(struct xrdp_wm *wm,
+@@ -1833,6 +1857,13 @@ process_display_control_monitor_layout_data(struct xrdp_wm *wm)
+             }
+             break;
+         case WMRZ_EGFX_DELETE_SURFACE:
++            if (mm->egfx != NULL && mm->egfx_up)
++            {
++                /* Kept up (fast_resize_delete_surfaces) */
++                fast_resize_delete_surfaces(mm);
++                advance_resize_state_machine(mm, WMRZ_SERVER_MONITOR_RESIZE);
++                break;
++            }
+             if (error == 0 && module != 0)
+             {
+                 xrdp_egfx_shutdown_delete_surface(mm->egfx);
+@@ -1908,6 +1939,18 @@ process_display_control_monitor_layout_data(struct xrdp_wm *wm)
+             break;
+         case WMRZ_XRDP_CORE_RESET:
+             sync_dynamic_monitor_data(wm, &(description->description));
++            if (mm->resize_data->using_egfx && mm->egfx != NULL && mm->egfx_up)
++            {
++                /* No deactivation-reactivation: the Reset Graphics PDU
++                 * (WMRZ_EGFX_INITIALIZE) tells the client the new size. */
++                error = xrdp_cache_reset(wm->cache, wm->client_info);
++                if (error != 0)
++                {
++                    return advance_error(error, mm);
++                }
++                advance_resize_state_machine(mm, WMRZ_XRDP_CORE_RESET_PROCESSED);
++                break;
++            }
+             error = libxrdp_reset(wm->session);
+             if (error != 0)
+             {
+@@ -1962,7 +2005,22 @@ process_display_control_monitor_layout_data(struct xrdp_wm *wm)
+             advance_resize_state_machine(mm, WMRZ_EGFX_INITIALIZE);
+             break;
+         case WMRZ_EGFX_INITIALIZE:
+-            if (mm->resize_data->using_egfx)
++            if (mm->resize_data->using_egfx && mm->egfx != NULL && mm->egfx_up)
++            {
++                error = xrdp_egfx_send_reset_graphics(
++                            mm->egfx, wm->screen->width, wm->screen->height,
++                            wm->client_info->display_sizes.monitorCount,
++                            wm->client_info->display_sizes.minfo);
++                if (error != 0)
++                {
++                    return advance_error(error, mm);
++                }
++                xrdp_mm_egfx_create_surfaces(mm);
++                LOG(LOG_LEVEL_INFO, "Resized to %dx%d by resetting graphics",
++                    wm->screen->width, wm->screen->height);
++                advance_resize_state_machine(mm, WMRZ_EGFX_INITIALIZED);
++            }
++            else if (mm->resize_data->using_egfx)
+             {
+                 egfx_initialize(mm);
+                 advance_resize_state_machine(mm, WMRZ_EGFX_INITALIZING);

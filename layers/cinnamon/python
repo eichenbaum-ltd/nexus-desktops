@@ -1,0 +1,2 @@
+# Cinnamon runs Python (its launcher, settings and screensaver): this layer
+# ships it (package_layer in build-runtime.sh).

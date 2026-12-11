@@ -1,0 +1,8 @@
+# The applications of Ubuntu 26.04's default install that work in WSL, for
+# every desktop (not Disks, Logs, the camera or the scanner, which have
+# nothing to reach there). Each desktop adds its own file manager, terminal
+# and settings; Firefox and Thunderbird are fetched (see wt-mozilla).
+gnome-text-editor papers loupe showtime file-roller gnome-calculator gnome-system-monitor
+baobab gnome-characters gnome-font-viewer seahorse
+# And what Ubuntu's dock pins: Rhythmbox and LibreOffice.
+rhythmbox libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3

@@ -1,0 +1,5 @@
+# SUSE Linux Enterprise's mail and calendar app, which its dash pins: Evolution
+# (the GNOME layer's mail app is Mozilla's Thunderbird, fetched; SUSE's is
+# this). Pidgin and Photos, the rest of its dash, may not be in Ubuntu's
+# archive, so setup.sh adds them if they are.
+evolution

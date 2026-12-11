@@ -1,0 +1,8 @@
+# Cinnamon, Linux Mint's desktop: no Remote Desktop server of its own, so
+# xrdp shows it (the xrdp layer, below it). Not cinnamon-core, which brings a
+# display manager. Mint-Y's icons (with Mint-Y-Yaru's, Ubuntu's look) and
+# Yaru's for its cursor; the Mint-Y-Yaru theme is src/Mint-Y-Yaru.zip
+# (setup.sh).
+cinnamon cinnamon-session cinnamon-settings-daemon cinnamon-control-center cinnamon-screensaver
+nemo nemo-fileroller gnome-terminal xdg-desktop-portal-gtk xdg-desktop-portal-xapp libxapp-gtk3-module
+xapp-sn-watcher mint-y-icons yaru-theme-icon bibata-cursor-theme

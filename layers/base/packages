@@ -1,0 +1,16 @@
+# Shared by every desktop: sound, the GL stack, GTK 3, fonts and icons, and
+# what fetching a wallpaper needs.
+x11-xkb-utils xkb-data x11-xserver-utils x11-common
+mesa-utils-bin libgl1-mesa-dri
+dbus dbus-x11 at-spi2-core dconf-cli dconf-gsettings-backend libglib2.0-bin
+desktop-file-utils shared-mime-info librsvg2-common libgtk-3-0t64
+adwaita-icon-theme hicolor-icon-theme fonts-dejavu-core fontconfig
+pipewire pipewire-pulse wireplumber openssl
+ca-certificates curl libjxl-tools
+# bsdtar, for a wallpaper in an RPM (Fedora's, zstd-compressed).
+libarchive-tools
+# setpriv, which starts GNOME's session as the user.
+util-linux
+# For Firefox and Thunderbird, which the desktop fetches from Mozilla (see
+# wt-mozilla).
+libasound2t64 libpulse0 libdbus-glib-1-2 libx11-xcb1 libxtst6 bzip2 xz-utils

@@ -1,0 +1,33 @@
+diff --git a/waitforx/waitforx.c b/waitforx/waitforx.c
+index 3006181..fea52bf 100644
+--- a/waitforx/waitforx.c
++++ b/waitforx/waitforx.c
+@@ -9,7 +9,9 @@
+ #include "string_calls.h"
+ #include "xwait.h" // For return status codes
+ 
+-#define ATTEMPTS 10
++/* Nexus Terminal (xrdp-fast-start.patch): checked every 50 ms rather than
++   every second, for as long in all. */
++#define ATTEMPTS (10 * 20)
+ #define ALARM_WAIT 30
+ 
+ /*****************************************************************************/
+@@ -42,7 +44,7 @@ open_display(const char *display)
+             printf("<D>Opened display %s\n", display);
+             break;
+         }
+-        g_sleep(1000);
++        g_sleep(50);
+     }
+ 
+     return dpy;
+@@ -92,7 +94,7 @@ wait_for_r_and_r(Display *dpy)
+                    DisplayString(dpy), outputs);
+             return 0;
+         }
+-        g_sleep(1000);
++        g_sleep(50);
+     }
+ 
+     printf("<E>Unable to find any RandR outputs\n");

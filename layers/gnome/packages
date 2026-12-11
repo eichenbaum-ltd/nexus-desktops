@@ -1,0 +1,9 @@
+# GNOME 50, which Debian, Fedora and the RHEL family ship, and the base of
+# Ubuntu's: Wayland only, so it runs headless and GNOME's own Remote Desktop
+# server shows it (see session.sh).
+gnome-shell gnome-settings-daemon gnome-remote-desktop gnome-keyring xwayland
+xdg-desktop-portal-gnome xdg-user-dirs gnome-backgrounds gnome-menus
+# GNOME's own applications of Ubuntu 26.04's default install: Files, its
+# terminal, Settings, and Help (which Ubuntu's dock pins). The others, which
+# every desktop has, are the apps layer's, below this one.
+nautilus ptyxis gnome-control-center yelp gnome-user-docs libreoffice-gnome

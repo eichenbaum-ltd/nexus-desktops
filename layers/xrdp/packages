@@ -1,0 +1,5 @@
+# For the desktops with no Remote Desktop server of their own (Xfce): Xorg,
+# which xorgxrdp drives, and xauth, which xrdp-sesman makes its cookie with.
+# xrdp and xorgxrdp themselves are built from upstream (install_xrdp in
+# build-runtime.sh), with the libraries they're linked against added after.
+xserver-xorg-core xauth

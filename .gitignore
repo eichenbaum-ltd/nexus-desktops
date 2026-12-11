@@ -1,0 +1,4 @@
+# What build-desktops.ps1 and publish-desktops.ps1 make
+bundle/
+build.log
+publish.log
